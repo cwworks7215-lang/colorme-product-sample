@@ -1,0 +1,110 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商品詳細ページ 見本(カラーミーショップ)</title><link rel="stylesheet" href="style.css">
+<style>body{margin:0;background:#fff}.demo-bar{background:#333;color:#fff;font-size:12px;padding:8px 16px;font-family:sans-serif}</style></head>
+<body><div class="demo-bar">見本:カラーミーショップの独自タグで組んだ商品詳細ページを、仮の値で表示しています</div>
+
+<div class="pd">
+
+  
+  <nav class="pd-bread" aria-label="パンくず">
+    <a href="#">ホーム</a>
+    <span>/</span><a href="#">キッチン雑貨</a>
+    <span>/</span><a href="#">マグカップ</a>
+    <span>/</span><span aria-current="page">【サンプル】手作り陶器のマグカップ 320ml</span>
+  </nav>
+
+  <div class="pd-main">
+
+    
+    <div class="pd-gallery">
+      <figure class="pd-gallery__main">
+        
+          <img src="img/p1.svg" alt="【サンプル】手作り陶器のマグカップ 320ml" id="pdMainImg">
+        
+      </figure>
+      
+      <ul class="pd-gallery__thumbs">
+        <li><button type="button" data-src="img/p1.svg"><img src="img/p1.svg" alt=""></button></li>
+        
+        <li><button type="button" data-src="img/p2.svg"><img src="img/p2.svg" alt=""></button></li>
+        
+        <li><button type="button" data-src="img/p3.svg"><img src="img/p3.svg" alt=""></button></li>
+        
+        <li><button type="button" data-src="img/p4.svg"><img src="img/p4.svg" alt=""></button></li>
+        
+      </ul>
+      
+    </div>
+
+    
+    <div class="pd-buy">
+      <p class="pd-model">型番:SAMPLE-001</p>
+      <h1 class="pd-name">【サンプル】手作り陶器のマグカップ 320ml</h1>
+      <p class="pd-lead">※文言・画像はすべて仮のものです。カラーミーの独自タグの位置に仮の値を入れて表示しています。</p>
+
+      <div class="pd-price">
+        
+          <p class="pd-price__regular">定価 <s>3,300円(税込)</s></p>
+        
+        <p class="pd-price__sales">2,970円(税込)</p>
+        <span class="pd-badge">-10%</span>
+      </div>
+
+      
+      <form name="product_form" method="post" action="#">
+        
+
+        
+        
+        <div class="pd-opt">
+          <label class="pd-opt__label">カラー</label>
+          <div class="pd-opt__select"><select><option>ホワイト</option><option>ネイビー</option></select></div>
+        </div>
+        
+        <div class="pd-opt">
+          <label class="pd-opt__label">ギフト包装</label>
+          <div class="pd-opt__select"><select><option>なし</option><option>あり(+220円)</option></select></div>
+        </div>
+        
+
+        <div class="pd-num">
+          <span class="pd-num__label">数量</span>
+          <input type="number" name="product_num" value="1" min="1">
+          <span>個</span>
+        </div>
+
+        <p class="pd-stock">在庫:残りわずか</p>
+        
+
+        
+          <button type="submit" class="pd-cart cart_in_async">カートに入れる</button>
+        
+      </form>
+      
+
+      <ul class="pd-links">
+        <li><a href="#">この商品について問い合わせる</a></li>
+        <li><a href="#">買い物を続ける</a></li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <section class="pd-explain">
+    <h2 class="pd-h2">商品について</h2>
+    <div class="pd-explain__body"><p>ここに管理画面の「商品詳細説明」が入ります(仮の文章)。</p><table><tr><th>サイズ</th><td>φ8.5×H9cm</td></tr><tr><th>容量</th><td>320ml</td></tr><tr><th>素材</th><td>陶器</td></tr><tr><th>電子レンジ</th><td>使用可</td></tr></table></div>
+  </section>
+
+</div>
+
+<script>
+/* サムネイルを押すとメイン画像を差し替える(外部ライブラリなし) */
+document.querySelectorAll('.pd-gallery__thumbs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var m=document.getElementById('pdMainImg'); if(m){m.src=b.dataset.src;}
+    document.querySelectorAll('.pd-gallery__thumbs button').forEach(function(x){x.classList.remove('is-on');});
+    b.classList.add('is-on');
+  });
+});
+</script>
+</body></html>

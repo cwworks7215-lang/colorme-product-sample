@@ -1,0 +1,107 @@
+<{* =========================================================
+  商品詳細ページ(カラーミーショップ「商品詳細」HTML欄に貼る想定)
+  ・独自タグは公式「デザインカスタマイズに使える独自タグの一覧」に準拠
+  ・ループは section、分岐は if で記述
+  ・PC/スマホは1つのHTMLとCSSのメディアクエリで出し分け(レスポンシブ)
+========================================================= *}>
+<div class="pd">
+
+  <{* パンくず *}>
+  <nav class="pd-bread" aria-label="パンくず">
+    <a href="<{$home_url}>">ホーム</a>
+    <{if $bid_name != ""}><span>/</span><a href="<{$bid_link}>"><{$bid_name}></a><{/if}>
+    <{if $sid_name != ""}><span>/</span><a href="<{$sid_link}>"><{$sid_name}></a><{/if}>
+    <span>/</span><span aria-current="page"><{$product.name}></span>
+  </nav>
+
+  <div class="pd-main">
+
+    <{* 画像:メイン+サブ画像のサムネイル *}>
+    <div class="pd-gallery">
+      <figure class="pd-gallery__main">
+        <{if $product.img_url != ""}>
+          <img src="<{$product.img_url}>" alt="<{$product.name}>" id="pdMainImg">
+        <{else}>
+          <div class="pd-noimg">NO IMAGE</div>
+        <{/if}>
+      </figure>
+      <{if $otherimg_num != 0}>
+      <ul class="pd-gallery__thumbs">
+        <li><button type="button" data-src="<{$product.img_url}>"><img src="<{$product.img_url}>" alt=""></button></li>
+        <{section name=num loop=$otherimg}>
+        <li><button type="button" data-src="<{$otherimg[num].url}>"><img src="<{$otherimg[num].url}>" alt=""></button></li>
+        <{/section}>
+      </ul>
+      <{/if}>
+    </div>
+
+    <{* 購入エリア *}>
+    <div class="pd-buy">
+      <{if $product.model != ""}><p class="pd-model">型番:<{$product.model}></p><{/if}>
+      <h1 class="pd-name"><{$product.name}></h1>
+      <{if $product.simple_explain != ""}><p class="pd-lead"><{$product.simple_explain}></p><{/if}>
+
+      <div class="pd-price">
+        <{if $product.price_disp == 1 && $product.price != ""}>
+          <p class="pd-price__regular">定価 <s><{$product.price}></s></p>
+        <{/if}>
+        <p class="pd-price__sales"><{$product.sales}></p>
+        <{if $product.discount_flg == 1}><span class="pd-badge">-<{$product.discount_rate}>%</span><{/if}>
+      </div>
+
+      <{if $product.soldout_flg == 1}>
+        <p class="pd-soldout">SOLD OUT</p>
+      <{else}>
+      <form name="product_form" method="post" action="<{$cart_url}>">
+        <{$product.info}>
+
+        <{* オプション(最大2つ) *}>
+        <{section name=num loop=$option}>
+        <div class="pd-opt">
+          <label class="pd-opt__label"><{$option[num].name}></label>
+          <div class="pd-opt__select"><{$option[num].select_name}></div>
+        </div>
+        <{/section}>
+
+        <div class="pd-num">
+          <span class="pd-num__label">数量</span>
+          <{$num_button}>
+          <{if $product.unit != ""}><span><{$product.unit}></span><{/if}>
+        </div>
+
+        <{if $product.stock_disp == 1}><p class="pd-stock">在庫:<{$product.stock_str}></p><{/if}>
+        <{$product.password_field}>
+
+        <{if $is_enable_async_cart_in_pc}>
+          <button type="submit" class="pd-cart cart_in_async">カートに入れる</button>
+        <{else}>
+          <button type="submit" class="pd-cart">カートに入れる</button>
+        <{/if}>
+      </form>
+      <{/if}>
+
+      <ul class="pd-links">
+        <li><a href="<{$prod_inq_url}>">この商品について問い合わせる</a></li>
+        <li><a href="<{$keep_shopping_url}>">買い物を続ける</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <{* 商品説明(管理画面の「商品詳細説明」) *}>
+  <section class="pd-explain">
+    <h2 class="pd-h2">商品について</h2>
+    <div class="pd-explain__body"><{$product.explain}></div>
+  </section>
+
+</div>
+
+<script>
+/* サムネイルを押すとメイン画像を差し替える(外部ライブラリなし) */
+document.querySelectorAll('.pd-gallery__thumbs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var m=document.getElementById('pdMainImg'); if(m){m.src=b.dataset.src;}
+    document.querySelectorAll('.pd-gallery__thumbs button').forEach(function(x){x.classList.remove('is-on');});
+    b.classList.add('is-on');
+  });
+});
+</script>

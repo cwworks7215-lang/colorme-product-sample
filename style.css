@@ -1,0 +1,55 @@
+/* 商品詳細ページ CSS(カラーミー「商品詳細」CSS欄に貼る想定) */
+.pd{--ink:#222;--sub:#666;--line:#e3e0da;--accent:#1f4e5f;--bg2:#f6f4f0;
+  max-width:1120px;margin:0 auto;padding:16px 16px 64px;color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;line-height:1.8}
+.pd *{box-sizing:border-box}
+.pd img{max-width:100%;height:auto;display:block}
+.pd-bread{font-size:12px;color:var(--sub);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px}
+.pd-bread a{color:var(--sub)}
+.pd-main{display:grid;grid-template-columns:1fr;gap:24px}
+.pd-gallery__main{margin:0;background:var(--bg2);aspect-ratio:1/1;overflow:hidden}
+.pd-gallery__main img{width:100%;height:100%;object-fit:cover}
+.pd-noimg{display:grid;place-items:center;height:100%;color:#aaa;letter-spacing:.2em}
+.pd-gallery__thumbs{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pd-gallery__thumbs button{padding:0;border:2px solid transparent;background:none;cursor:pointer;aspect-ratio:1/1;width:100%;overflow:hidden}
+.pd-gallery__thumbs button.is-on,.pd-gallery__thumbs button:hover{border-color:var(--accent)}
+.pd-gallery__thumbs img{width:100%;height:100%;object-fit:cover}
+.pd-model{font-size:12px;color:var(--sub);margin:0}
+.pd-name{font-size:22px;line-height:1.5;margin:4px 0 8px;font-weight:700}
+.pd-lead{font-size:14px;color:var(--sub);margin:0 0 16px}
+.pd-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pd-price p{margin:0}
+.pd-price__regular{font-size:13px;color:var(--sub);width:100%}
+.pd-price__sales{font-size:26px;font-weight:700}
+.pd-badge{background:#b3261e;color:#fff;font-size:12px;padding:2px 8px;border-radius:2px}
+.pd-opt{margin-top:16px}
+.pd-opt__label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.pd-opt select{width:100%;height:44px;padding:0 10px;border:1px solid #bbb;border-radius:4px;font-size:15px;background:#fff}
+.pd-num{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px}
+.pd-num input{width:64px;height:40px;text-align:center;font-size:15px;border:1px solid #bbb;border-radius:4px}
+.pd-num__label{font-weight:700;font-size:13px}
+.pd-stock{font-size:13px;color:var(--sub);margin:8px 0 0}
+.pd-cart{display:block;width:100%;height:56px;margin-top:20px;border:0;border-radius:4px;background:var(--accent);color:#fff;font-size:17px;font-weight:700;letter-spacing:.1em;cursor:pointer}
+.pd-cart:hover{opacity:.88}
+.pd-soldout{margin-top:20px;padding:16px;text-align:center;background:#eee;color:#888;font-weight:700;letter-spacing:.2em}
+.pd-links{list-style:none;padding:0;margin:16px 0 0;font-size:13px}
+.pd-links a{color:var(--accent)}
+.pd-explain{margin-top:48px}
+.pd-h2{font-size:18px;border-left:4px solid var(--accent);padding-left:10px;margin:0 0 16px}
+.pd-explain__body{font-size:15px}
+.pd-explain__body table{width:100%;border-collapse:collapse;font-size:14px}
+.pd-explain__body th,.pd-explain__body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.pd-explain__body th{background:var(--bg2);width:30%}
+
+/* スマホ:カートボタンを画面下に固定 */
+@media (max-width:767px){
+  .pd{padding-bottom:96px}
+  .pd-cart{position:fixed;left:12px;right:12px;bottom:12px;width:auto;z-index:50;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+}
+/* PC:画像と購入エリアを左右2カラム、購入エリアは追従 */
+@media (min-width:768px){
+  .pd{padding-top:24px}
+  .pd-main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:start}
+  .pd-buy{position:sticky;top:24px}
+  .pd-name{font-size:26px}
+}
